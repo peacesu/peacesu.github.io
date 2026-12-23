@@ -13,7 +13,7 @@
 (function () {
   'use strict';
   if (window.EnjoyPass && window.EnjoyPass.version) return;
-  var VERSION = '2.1.0';
+  var VERSION = '2.1.1';
   var TOWN = 'https://play.enjoycare.tw/';
   var SITES = {
     course: { name: '長照課程', url: 'https://course.enjoycare.tw/', color: '#0E7490', soft: '#ECFEFF' },
@@ -92,7 +92,7 @@
       '.ep-ov{position:fixed;inset:0;z-index:2147483000;background:rgba(17,24,39,.5);display:flex;align-items:flex-end;justify-content:center;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei","Heiti TC",system-ui,sans-serif;-webkit-text-size-adjust:100%;animation:ep-fade .18s ease-out}',
       '@media (min-width:640px){.ep-ov{align-items:center;padding:24px}}',
       '@keyframes ep-fade{from{opacity:0}}@keyframes ep-up{from{transform:translateY(40px);opacity:.4}}',
-      '.ep-box{position:relative;background:#F6F5F2;color:#1C1917;width:100%;max-width:480px;max-height:94vh;display:flex;flex-direction:column;border-radius:28px 28px 0 0;box-shadow:0 -8px 40px rgba(0,0,0,.18);overflow:hidden;font-size:17px;line-height:1.5;animation:ep-up .24s cubic-bezier(.2,.8,.2,1)}',
+      '.ep-box{position:relative;background:#F6F5F2;color:#1C1917;width:100%;max-width:min(480px,100%);max-height:94%;display:flex;flex-direction:column;border-radius:28px 28px 0 0;box-shadow:0 -8px 40px rgba(0,0,0,.18);overflow:hidden;font-size:17px;line-height:1.5;animation:ep-up .24s cubic-bezier(.2,.8,.2,1)}',
       '@media (min-width:640px){.ep-box{border-radius:28px;box-shadow:0 24px 70px rgba(0,0,0,.28)}}',
       '.ep-box.big{font-size:20px}',
       '.ep-box *{box-sizing:border-box}',
@@ -211,7 +211,14 @@
   }
 
   var S = { tab: null };
-  function close() { var o = document.getElementById('ep-ov'); if (o) o.remove(); document.removeEventListener('keydown', onKey); try { document.documentElement.style.overflow = S.ovf || ''; } catch (e) { } }
+  // 手機上如果網頁本身比螢幕寬（有東西超出右邊），fixed 的遮罩會跟著變寬，通行證就會往右偏。
+  // 改用「看得到的畫面」（visualViewport）來定位遮罩，任何一站都置中。
+  function fitView(ov) {
+    var vv = window.visualViewport; if (!vv) return;
+    var f = function () { ov.style.left = vv.offsetLeft + 'px'; ov.style.top = vv.offsetTop + 'px'; ov.style.width = vv.width + 'px'; ov.style.height = vv.height + 'px'; ov.style.right = 'auto'; ov.style.bottom = 'auto'; };
+    f(); vv.addEventListener('resize', f); vv.addEventListener('scroll', f); S.unfit = function () { vv.removeEventListener('resize', f); vv.removeEventListener('scroll', f); };
+  }
+  function close() { var o = document.getElementById('ep-ov'); if (o) o.remove(); if (S.unfit) { S.unfit(); S.unfit = null; } document.removeEventListener('keydown', onKey); try { document.documentElement.style.overflow = S.ovf || ''; } catch (e) { } }
   function onKey(e) { if (e.key === 'Escape') close(); }
 
   async function open(H) {
@@ -225,6 +232,7 @@
     ov.innerHTML = '<div class="ep-box" role="dialog" aria-modal="true" aria-label="銀家 EnJoy 通行證"><div class="ep-grab"></div><div class="ep-hd"><div class="ep-mark">銀</div><h2>銀家通行證</h2><button class="ep-x" data-k="x" aria-label="關閉通行證">' + ICON.x + '關閉</button></div><div class="ep-bd"><div class="ep-load"><i></i>讀取中…</div></div></div>';
     document.body.appendChild(ov);
     S.ovf = document.documentElement.style.overflow; document.documentElement.style.overflow = 'hidden';
+    fitView(ov);
     ov.addEventListener('click', function (e) { if (e.target === ov) close(); });
     ov.querySelector('[data-k=x]').addEventListener('click', close);
     document.addEventListener('keydown', onKey);
