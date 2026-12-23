@@ -13,7 +13,7 @@
 (function () {
   'use strict';
   if (window.EnjoyPass && window.EnjoyPass.version) return;
-  var VERSION = '2.1.1';
+  var VERSION = '2.1.2';
   var TOWN = 'https://play.enjoycare.tw/';
   var SITES = {
     course: { name: '長照課程', url: 'https://course.enjoycare.tw/', color: '#0E7490', soft: '#ECFEFF' },
@@ -272,7 +272,8 @@
       '<div class="ep-list"></div>' +
       settingsHTML(prof) +
       '<button class="ep-out" data-k="out">' + ICON.out + '登出銀家帳號</button>' +
-      '<p class="ep-foot">日報・地圖・課程・小鎮　共用一個帳號</p>';
+      '<p class="ep-foot">日報・地圖・課程・小鎮　共用一個帳號</p>' +
+      '<p class="ep-foot" style="margin-top:4px"><a href="https://enjoycare.tw/privacy.html" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;min-height:48px;padding:0 12px;color:var(--ep-c);font-size:1.2em;font-weight:700">隱私權說明</a></p>';
     var listEl = bd.querySelector('.ep-list');
     var KIND_IC = { course: ICON.book, map: ICON.home, news: ICON.news };
     function drawList() {

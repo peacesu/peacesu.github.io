@@ -617,6 +617,8 @@ def write_sitemap() -> int:
         assert p["changefreq"] in VALID_CHANGEFREQ, f"Invalid changefreq: {p['changefreq']}"
         urls.append((f"{BASE_URL}/seo/{p['slug']}", p["changefreq"], p["priority"]))
 
+    urls.append((f"{BASE_URL}/privacy.html", "monthly", "0.3"))
+
     lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
