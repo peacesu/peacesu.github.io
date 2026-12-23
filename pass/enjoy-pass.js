@@ -27,7 +27,7 @@
     ['tainan', '臺南市'], ['kaohsiung', '高雄市'], ['pingtung', '屏東縣'], ['yilan', '宜蘭縣'], ['hualien', '花蓮縣'], ['taitung', '臺東縣'], ['penghu', '澎湖縣'],
     ['kinmen', '金門縣'], ['matsu', '連江縣（馬祖）']];
   var CITY_NAME = {}; CITIES.forEach(function (c) { CITY_NAME[c[0]] = c[1]; });
-  var BG_NAME = { christmas: '聖誕節慶', cny: '農曆新年', snow: '白雪聖誕', summer: '夏日樂活小鎮', nycu: '陽明交通大學', phuket: '泰國普吉島', hongkong: '香港維港' };
+  var BG_NAME = { christmas: '聖誕節慶', cny: '農曆新年', snow: '白雪聖誕', summer: '夏日樂活小鎮', nycu: '陽明交通大學', hsnu: '師大附中', phuket: '泰國普吉島', hongkong: '香港維港' };
   CITIES.forEach(function (c) { BG_NAME[c[0]] = c[1]; });
 
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
