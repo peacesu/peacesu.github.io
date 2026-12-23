@@ -3,31 +3,31 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>銀家｜長照日報、長照地圖與樂活小鎮</title>
-  <meta name="description" content="銀家（EnJoy）整合臺灣與國際長照新聞、全臺高齡居住與長照機構地圖，以及專為銀髮族打造的樂活互動遊戲館，讓長照資訊更好懂、生活更好玩。" />
+  <title>銀家 EnJoy｜台灣長照地圖、日報、課程與樂活小鎮一站式平台</title>
+  <meta name="description" content="銀家 EnJoy（enjoycare.tw）整合台灣長照日報、全台長照與高齡居住地圖、長照職訓與 120 點積分課程，以及專為 55+ 長輩打造的樂活小鎮。100% 免費免登入，讓長照資訊更好懂、查詢更方便、生活更好玩。" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://enjoycare.tw/" />
 
-  <!-- Open Graph / Social Sharing -->
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="銀家" />
-  <meta property="og:title" content="銀家｜長照日報、長照地圖與樂活小鎮" />
-  <meta property="og:description" content="一站直達銀家長照日報、台灣長照與高齡居住地圖、銀家樂活小鎮。" />
+  <meta property="og:locale" content="zh_TW" />
+  <meta property="og:site_name" content="銀家 EnJoy" />
+  <meta property="og:title" content="銀家 EnJoy｜讓長照資訊更好懂、查詢更方便、生活更好玩" />
+  <meta property="og:description" content="一站直達銀家長照日報、長照地圖、長照課程與樂活小鎮。免費、免登入即可使用。" />
   <meta property="og:url" content="https://enjoycare.tw/" />
-  <meta property="og:image" content="https://enjoycare.tw/assets/icon-512.png" />
-  <meta property="og:image:width" content="512" />
-  <meta property="og:image:height" content="512" />
-  <meta property="og:image:alt" content="銀家 EnJoy 品牌標誌" />
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:image" content="https://enjoycare.tw/assets/icon-512.png" />
+  <meta property="og:image" content="https://enjoycare.tw/assets/og-home-v1.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="銀家 EnJoy — 長照日報、長照地圖、長照課程與樂活小鎮" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="銀家 EnJoy｜讓長照資訊更好懂、查詢更方便、生活更好玩" />
+  <meta name="twitter:description" content="一站直達銀家長照日報、長照地圖、長照課程與樂活小鎮。免費、免登入即可使用。" />
+  <meta name="twitter:image" content="https://enjoycare.tw/assets/og-home-v1.jpg" />
 
-  <!-- Icons & Theme -->
-  <meta name="theme-color" content="#0b2c4d" />
-  <link rel="icon" type="image/png" sizes="48x48" href="https://enjoycare.tw/assets/favicon-48.png" />
-  <link rel="icon" type="image/png" sizes="192x192" href="https://enjoycare.tw/assets/icon-192.png" />
-  <link rel="apple-touch-icon" href="https://enjoycare.tw/assets/icon-192.png" />
+  <meta name="theme-color" content="#0B2C4D" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png" />
+  <link rel="apple-touch-icon" href="/assets/icon-192.png" />
 
-  <!-- Structured Data for Google Site Name & Logo -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -36,15 +36,15 @@
         "@type": "WebSite",
         "@id": "https://enjoycare.tw/#website",
         "url": "https://enjoycare.tw/",
-        "name": "銀家",
-        "alternateName": ["銀家 EnJoy", "EnjoyCare", "銀家長照"],
-        "description": "一站整合銀家長照日報、台灣長照與高齡居住地圖與銀家樂活小鎮。",
+        "name": "銀家 EnJoy",
+        "alternateName": ["銀家", "EnjoyCare", "銀家長照"],
+        "description": "一站整合銀家長照日報、銀家長照地圖、銀家長照課程與銀家樂活小鎮。",
         "inLanguage": "zh-Hant"
       },
       {
         "@type": "Organization",
         "@id": "https://enjoycare.tw/#organization",
-        "name": "銀家",
+        "name": "銀家 EnJoy",
         "url": "https://enjoycare.tw/",
         "logo": {
           "@type": "ImageObject",
@@ -55,6 +55,7 @@
         "sameAs": [
           "https://news.enjoycare.tw/",
           "https://map.enjoycare.tw/",
+          "https://course.enjoycare.tw/",
           "https://play.enjoycare.tw/"
         ]
       }
@@ -62,328 +63,773 @@
   }
   </script>
 
-  <!-- Lightweight Font Subset -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@900&text=%E9%8A%80%E5%AE%B6%E9%95%B7%E7%85%A7%E6%97%A5%E5%A0%B1%E5%8F%B0%E7%81%A3%E8%88%87%E9%AB%98%E9%BD%A1%E5%B1%85%E4%BD%8F%E5%9C%B0%E5%9C%96%E6%A8%82%E6%B4%BB%E5%B0%8F%E9%8E%AE&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" />
 
   <style>
     :root {
-      --bg: #faf8f4;
-      --surface: #ffffff;
-      --navy: #0b2c4d;
-      --gold: #c99a4a;
-      --ink: #111827;
-      --muted: #4b5563;
-      --border: #e7e2d7;
-      --shadow: 0 10px 28px rgba(11, 44, 77, 0.08);
-      --shadow-hover: 0 16px 36px rgba(11, 44, 77, 0.14);
+      --paper: #FAF8F5;
+      --paper-warm: #F4EFE6;
+      --navy: #0B2C4D;
+      --gold: #C99A4A;
+      --ink: #1E293B;
+      --muted: #475569;
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Segoe UI", sans-serif;
-      background:
-        radial-gradient(circle at 12% 8%, rgba(201, 154, 74, 0.12) 0%, transparent 38%),
-        radial-gradient(circle at 88% 12%, rgba(13, 122, 111, 0.08) 0%, transparent 34%),
-        radial-gradient(circle at 50% 95%, rgba(255, 132, 1, 0.07) 0%, transparent 40%),
-        var(--bg);
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+      background-color: var(--paper);
       color: var(--ink);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
     }
-
-    .brand-display {
-      font-family: "Zen Maru Gothic", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
-      font-weight: 900;
-      letter-spacing: 0.02em;
+    .font-serif-tc {
+      font-family: 'Songti TC', 'Noto Serif TC', Georgia, serif;
     }
-
-    .page-wrap {
-      width: 100%;
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 2.5rem 1.25rem 3rem;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
+    /* 高齡放大字體模式：正文 >= 20px，標題同步放大 */
+    body.senior-font {
+      font-size: 20px;
+      line-height: 1.75;
     }
+    body.senior-font .text-sm { font-size: 1.0625rem !important; line-height: 1.65 !important; }
+    body.senior-font .text-base { font-size: 1.25rem !important; line-height: 1.75 !important; }
+    body.senior-font .text-lg { font-size: 1.375rem !important; line-height: 1.65 !important; }
+    body.senior-font .text-xl { font-size: 1.5rem !important; line-height: 1.5 !important; }
+    body.senior-font .text-2xl { font-size: 1.85rem !important; line-height: 1.4 !important; }
+    body.senior-font .text-3xl { font-size: 2.2rem !important; line-height: 1.38 !important; }
+    body.senior-font h1 { font-size: clamp(2.15rem, 4.4vw, 3.25rem) !important; line-height: 1.38 !important; }
 
-    .hero {
-      text-align: center;
-      margin-bottom: 2.25rem;
+    .hero-mesh {
+      background:
+        radial-gradient(circle at 8% 12%, rgba(201, 154, 74, 0.16), transparent 44%),
+        radial-gradient(circle at 92% 18%, rgba(21, 128, 61, 0.08), transparent 45%),
+        radial-gradient(circle at 76% 88%, rgba(14, 116, 144, 0.08), transparent 45%),
+        linear-gradient(180deg, #FAF8F5 0%, #F5F0E7 100%);
     }
-
-    .logo-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 120px;
-      height: 120px;
-      margin-bottom: 0.75rem;
+    .card-lift {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
     }
-
-    .logo-badge img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-    }
-
-    .hero h1 {
-      font-size: clamp(1.75rem, 4vw, 2.35rem);
-      color: var(--navy);
-      margin-bottom: 0.45rem;
-    }
-
-    .hero p {
-      font-size: clamp(1rem, 2.2vw, 1.125rem);
-      color: var(--muted);
-      max-width: 560px;
-      margin: 0 auto;
-    }
-
-    .card-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1.25rem;
-    }
-
-    .service-card {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      text-decoration: none;
-      color: #ffffff;
-      border-radius: 22px;
-      padding: 1.65rem 1.5rem 1.5rem;
-      box-shadow: var(--shadow);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-      position: relative;
-      overflow: hidden;
-      min-height: 240px;
-    }
-
-    .service-card::after {
-      content: "";
-      position: absolute;
-      width: 160px;
-      height: 160px;
-      border-radius: 9999px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      right: -50px;
-      top: -50px;
-      pointer-events: none;
-    }
-
-    .service-card:hover,
-    .service-card:focus-visible {
+    .card-lift:hover {
       transform: translateY(-4px);
-      box-shadow: var(--shadow-hover);
-      outline: 3px solid rgba(11, 44, 77, 0.25);
-      outline-offset: 2px;
+      box-shadow: 0 20px 40px -14px rgba(11, 44, 77, 0.14);
     }
-
-    .card-news {
-      background:
-        radial-gradient(circle at 88% 18%, rgba(255, 169, 79, 0.55) 0%, transparent 48%),
-        linear-gradient(135deg, #c94e00 0%, #ef7600 58%, #f79d3c 100%);
+    .role-tab-active {
+      background-color: #0B2C4D;
+      color: #FFFFFF;
+      border-color: #0B2C4D;
+      box-shadow: 0 8px 20px -6px rgba(11, 44, 77, 0.35);
     }
-
-    .card-map {
-      background:
-        radial-gradient(circle at 88% 18%, rgba(45, 212, 191, 0.42) 0%, transparent 48%),
-        linear-gradient(135deg, #065f56 0%, #0d7a6f 58%, #14a395 100%);
-    }
-
-    .card-play {
-      background:
-        radial-gradient(circle at 88% 18%, rgba(212, 162, 76, 0.42) 0%, transparent 48%),
-        linear-gradient(135deg, #08223d 0%, #113b66 58%, #1e5488 100%);
-    }
-
-    .card-top {
-      position: relative;
-      z-index: 1;
-    }
-
-    .card-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.2);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 1rem;
-    }
-
-    .card-icon svg {
-      width: 26px;
-      height: 26px;
-      stroke: #ffffff;
-      fill: none;
-      stroke-width: 2.1;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    .service-card h2 {
-      font-size: 1.4rem;
-      margin-bottom: 0.45rem;
-      line-height: 1.3;
-    }
-
-    .card-desc {
-      font-size: 0.98rem;
-      color: rgba(255, 255, 255, 0.94);
-      line-height: 1.55;
-    }
-
-    .card-footer {
-      position: relative;
-      z-index: 1;
-      margin-top: 1.4rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-      font-weight: 700;
-      font-size: 0.95rem;
-      padding-top: 0.85rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.24);
-    }
-
-    .card-domain {
-      font-size: 0.82rem;
-      font-weight: 500;
-      opacity: 0.88;
-      letter-spacing: 0.01em;
-    }
-
-    .card-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.25rem;
-      white-space: nowrap;
-      min-height: 28px;
-    }
-
-    .site-footer {
-      text-align: center;
-      padding: 1.5rem 1rem 2rem;
-      color: var(--muted);
-      font-size: 0.9rem;
-      border-top: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.55);
-    }
-
-    .site-footer strong {
-      color: var(--navy);
-    }
-
-    @media (max-width: 820px) {
-      .page-wrap {
-        padding: 1.75rem 1rem 2.25rem;
-        justify-content: flex-start;
-      }
-      .hero {
-        margin-bottom: 1.5rem;
-      }
-      .logo-badge {
-        width: 100px;
-        height: 100px;
-      }
-      .card-grid {
-        grid-template-columns: 1fr;
-        gap: 1rem;
-      }
-      .service-card {
-        min-height: 180px;
-        padding: 1.35rem 1.25rem 1.2rem;
-      }
-    }
+      /* v1.1：窄手機只留標誌圖，讓右上按鈕放得下 */
+    @media (max-width: 400px) { header a[href="#top"] .leading-tight { display: none; } }
+    @media (max-width: 460px) { body.senior-font header a[href="#top"] .leading-tight { display: none; } }
   </style>
 </head>
-<body>
-  <main class="page-wrap">
-    <header class="hero">
-      <div class="logo-badge">
-        <img src="assets/enjoy-logo.png" alt="銀家 EnJoy 標誌" width="120" height="120" />
+<body class="bg-[#FAF8F5] text-slate-800 text-base antialiased overflow-x-hidden">
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-50 bg-[#FAF8F5]/95 backdrop-blur-md border-b border-[#C99A4A]/30">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 min-h-[72px] py-2 flex items-center justify-between gap-2 sm:gap-3">
+      <a href="#top" class="flex items-center gap-3 min-h-[48px] group shrink-0">
+        <img src="/assets/icon-192.png" alt="銀家 EnJoy 標誌" width="44" height="44"
+          class="w-11 h-11 rounded-xl object-contain bg-white p-0.5 border border-[#C99A4A]/70 shadow-sm group-hover:scale-105 transition-transform" />
+        <div class="leading-tight">
+          <div class="font-serif-tc font-black text-xl tracking-tight text-[#0B2C4D]">銀家 <span class="text-[#9A6F22] font-bold text-lg">EnJoy</span></div>
+          <div class="text-sm text-slate-600 font-medium hidden sm:block">台灣長照與樂齡一站式入口</div>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-6 text-base font-bold text-slate-700" aria-label="主導覽">
+        <a href="#services" class="min-h-[48px] inline-flex items-center hover:text-[#0B2C4D] transition-colors">四大服務</a>
+        <a href="#router" class="min-h-[48px] inline-flex items-center hover:text-[#0B2C4D] transition-colors">依身分找入口</a>
+        <a href="#pass" class="min-h-[48px] inline-flex items-center hover:text-[#0B2C4D] transition-colors">銀家通行證</a>
+        <a href="#vision" class="min-h-[48px] inline-flex items-center hover:text-[#0B2C4D] transition-colors">關於銀家</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button id="btnFontToggle" type="button" aria-pressed="false"
+          class="min-h-[48px] inline-flex items-center gap-1.5 px-3.5 rounded-full text-sm sm:text-base font-bold border border-[#C99A4A]/65 bg-white text-[#0B2C4D] hover:bg-[#FFFBF2] transition cursor-pointer">
+          <span aria-hidden="true">Aa</span>
+          <span id="fontToggleLabel" class="hidden sm:inline">放大字體</span><span id="fontToggleLabelS" class="sm:hidden">大字</span>
+        </button>
+
+        <button id="btnHomeMember" type="button"
+          class="min-h-[48px] inline-flex items-center justify-center px-4 sm:px-5 rounded-full text-sm sm:text-base font-bold bg-[#0B2C4D] text-white border border-[#C99A4A]/70 hover:bg-[#133F6B] shadow-sm transition cursor-pointer whitespace-nowrap">
+          <span class="hidden sm:inline">登入／</span>我的銀家
+        </button>
+
+        <button id="btnMobileMenu" type="button" aria-label="開啟導覽選單" aria-expanded="false"
+          class="lg:hidden inline-flex items-center justify-center w-12 h-12 rounded-xl border border-slate-300 bg-white text-[#0B2C4D] cursor-pointer">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
       </div>
-      <h1 class="brand-display">銀家</h1>
-      <p>讓長照資訊更好懂、查詢更方便、生活更好玩</p>
-    </header>
+    </div>
 
-    <section class="card-grid" aria-label="銀家旗下三大服務">
-      <a class="service-card card-news" href="https://news.enjoycare.tw/" aria-label="前往銀家長照日報">
-        <div class="card-top">
-          <div class="card-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24">
-              <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2" />
-              <path d="M18 14h-8" />
-              <path d="M15 18h-5" />
-              <path d="M10 6h8v4h-8V6Z" />
-            </svg>
+    <!-- Mobile Nav Drawer -->
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-[#C99A4A]/25 bg-[#FAF8F5] px-4 py-3 space-y-1.5">
+      <a href="#services" class="mobile-nav-link min-h-[48px] flex items-center px-4 rounded-xl text-base font-bold text-slate-800 hover:bg-white">四大服務</a>
+      <a href="#router" class="mobile-nav-link min-h-[48px] flex items-center px-4 rounded-xl text-base font-bold text-slate-800 hover:bg-white">依身分找入口</a>
+      <a href="#pass" class="mobile-nav-link min-h-[48px] flex items-center px-4 rounded-xl text-base font-bold text-slate-800 hover:bg-white">銀家通行證</a>
+      <a href="#vision" class="mobile-nav-link min-h-[48px] flex items-center px-4 rounded-xl text-base font-bold text-slate-800 hover:bg-white">關於銀家與 1966 資源</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="top" class="hero-mesh relative border-b border-[#C99A4A]/25">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16 lg:py-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Left Copy -->
+        <div class="lg:col-span-6 space-y-6">
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-[#C99A4A]/60 shadow-sm text-sm font-bold text-[#0B2C4D]">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#15803D]" aria-hidden="true"></span>
+            100% 免費・免登入・高齡友善長照入口
           </div>
-          <h2 class="brand-display">銀家長照日報</h2>
-          <p class="card-desc">每日彙整臺灣與國際長照政策、產業趨勢、照護實務與實證研究。</p>
-        </div>
-        <div class="card-footer">
-          <span class="card-domain">news.enjoycare.tw</span>
-          <span class="card-cta">前往閱讀 →</span>
-        </div>
-      </a>
 
-      <a class="service-card card-map" href="https://map.enjoycare.tw/" aria-label="前往台灣長照與高齡居住地圖">
-        <div class="card-top">
-          <div class="card-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24">
-              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
-              <circle cx="12" cy="10" r="3" />
-            </svg>
+          <h1 class="font-serif-tc font-black text-3xl sm:text-4xl lg:text-[2.85rem] leading-[1.42] tracking-tight text-[#0B2C4D]">
+            讓長照資訊更好懂、<br />
+            查詢更方便、<span class="text-[#C2410C]">生活更好玩</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-700 leading-relaxed max-w-xl">
+            從每天 3 分鐘讀懂長照政策、快速比對全台長照與高齡居住機構，到查找 120 點續證積分課程與陪伴長輩動腦玩樂——銀家 EnJoy 把一家人會用到的長照四大服務，收進同一個安心入口。
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a href="#services"
+              class="min-h-[52px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl text-base font-bold bg-[#0B2C4D] text-white hover:bg-[#143D66] shadow-lg shadow-[#0B2C4D]/20 transition">
+              探索四大服務
+              <span aria-hidden="true">→</span>
+            </a>
+            <a href="#router"
+              class="min-h-[52px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl text-base font-bold bg-white text-[#0B2C4D] border-2 border-[#C99A4A]/60 hover:bg-[#FFFBF2] transition">
+              依身分快速找入口
+            </a>
           </div>
-          <h2 class="brand-display">長照地圖</h2>
-          <p class="card-desc">查詢附近高齡住宅、社區日照與住宿型長照機構位置與資訊。</p>
-        </div>
-        <div class="card-footer">
-          <span class="card-domain">map.enjoycare.tw</span>
-          <span class="card-cta">開啟地圖 →</span>
-        </div>
-      </a>
 
-      <a class="service-card card-play" href="https://play.enjoycare.tw/" aria-label="前往銀家樂活小鎮">
-        <div class="card-top">
-          <div class="card-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24">
-              <line x1="6" x2="10" y1="12" y2="12" />
-              <line x1="8" x2="8" y1="10" y2="14" />
-              <line x1="15" x2="15.01" y1="13" y2="13" />
-              <line x1="18" x2="18.01" y1="11" y2="11" />
-              <rect width="20" height="12" x="2" y="6" rx="6" />
-            </svg>
+          <!-- Dynamic Stats Strip (Strictly 4 Approved data-stat Keys) -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-[#C99A4A]/30">
+            <div class="bg-white/90 rounded-2xl p-3.5 border border-[#C99A4A]/30">
+              <div class="font-serif-tc font-black text-xl sm:text-2xl text-[#15803D]"><span data-stat="map_total">3,000+</span></div>
+              <div class="text-sm text-slate-700 font-semibold mt-0.5">家長照機構</div>
+            </div>
+            <div class="bg-white/90 rounded-2xl p-3.5 border border-[#C99A4A]/30">
+              <div class="font-serif-tc font-black text-xl sm:text-2xl text-[#EA580C]"><span data-stat="news_total">700+</span></div>
+              <div class="text-sm text-slate-700 font-semibold mt-0.5">篇長照報導</div>
+            </div>
+            <div class="bg-white/90 rounded-2xl p-3.5 border border-[#C99A4A]/30">
+              <div class="font-serif-tc font-black text-xl sm:text-2xl text-[#0E7490]"><span data-stat="course_total">200+</span></div>
+              <div class="text-sm text-slate-700 font-semibold mt-0.5">筆課程資訊</div>
+            </div>
+            <div class="bg-white/90 rounded-2xl p-3.5 border border-[#C99A4A]/30">
+              <div class="font-serif-tc font-black text-xl sm:text-2xl text-[#B45309]"><span data-stat="video_total">120+</span></div>
+              <div class="text-sm text-slate-700 font-semibold mt-0.5">部公開課影音</div>
+            </div>
           </div>
-          <h2 class="brand-display">銀家樂活小鎮</h2>
-          <p class="card-desc">高齡友善休閒互動遊戲館，輕鬆動動腦、放鬆玩一下。</p>
         </div>
-        <div class="card-footer">
-          <span class="card-domain">play.enjoycare.tw</span>
-          <span class="card-cta">進入小鎮 →</span>
-        </div>
-      </a>
-    </section>
-  </main>
 
-  <footer class="site-footer">
-    <p><strong>銀家 EnJoy</strong> · enjoycare.tw</p>
+        <!-- Right Hero Visual -->
+        <div class="lg:col-span-6">
+          <div class="rounded-[28px] p-2.5 bg-white border-2 border-[#C99A4A]/50 shadow-2xl shadow-[#0B2C4D]/10">
+            <img src="/assets/home/hero.webp" alt="銀家 EnJoy 一家三代溫暖共聚的居家長照陪伴插畫" width="1600" height="900"
+              class="w-full h-auto rounded-[20px] object-cover aspect-[16/9]" />
+            <div class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div class="flex items-center gap-3 bg-[#FAF8F5] rounded-2xl px-4 py-3 border border-[#C99A4A]/30">
+                <span class="w-9 h-9 rounded-xl bg-[#15803D]/15 text-[#15803D] flex items-center justify-center font-black text-base shrink-0" aria-hidden="true">✓</span>
+                <div class="leading-snug">
+                  <div class="text-sm font-bold text-[#0B2C4D]">整理自衛福部公開資料</div>
+                  <div class="text-sm text-slate-600">公開查詢免登入</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-3 bg-[#FAF8F5] rounded-2xl px-4 py-3 border border-[#C99A4A]/30">
+                <span class="w-9 h-9 rounded-xl bg-[#D97706]/15 text-[#B45309] flex items-center justify-center font-black text-base shrink-0" aria-hidden="true">★</span>
+                <div class="leading-snug">
+                  <div class="text-sm font-bold text-[#0B2C4D]">銀家通行證四站互通</div>
+                  <div class="text-sm text-slate-600">LINE 一鍵同步收藏</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Role-Based Quick Router -->
+  <section id="router" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+    <div class="bg-white rounded-[28px] border border-[#C99A4A]/40 shadow-sm p-6 sm:p-8 lg:p-10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+        <div>
+          <div class="text-sm font-bold tracking-wider text-[#9A6F22] mb-1.5">依身分找入口</div>
+          <h2 class="font-serif-tc font-black text-2xl sm:text-3xl text-[#0B2C4D]">今天您是以哪個身分來到銀家？</h2>
+        </div>
+        <p class="text-base text-slate-600 max-w-md">點選下方身分，立即為您整理最實用的 3 個行動入口。</p>
+      </div>
+
+      <!-- Role Tabs -->
+      <div class="flex flex-wrap gap-3 mb-7" role="tablist" aria-label="選擇使用身分">
+        <button type="button" data-role="family" role="tab" aria-selected="true"
+          class="role-tab role-tab-active min-h-[48px] px-5 py-3 rounded-2xl text-base font-bold border border-slate-300 transition cursor-pointer">
+          我是照顧家屬
+        </button>
+        <button type="button" data-role="pro" role="tab" aria-selected="false"
+          class="role-tab min-h-[48px] px-5 py-3 rounded-2xl text-base font-bold border border-slate-300 bg-[#FAF8F5] text-slate-800 hover:border-[#0B2C4D] transition cursor-pointer">
+          我是照服員／長照從業人員
+        </button>
+        <button type="button" data-role="senior" role="tab" aria-selected="false"
+          class="role-tab min-h-[48px] px-5 py-3 rounded-2xl text-base font-bold border border-slate-300 bg-[#FAF8F5] text-slate-800 hover:border-[#0B2C4D] transition cursor-pointer">
+          我是樂齡長輩
+        </button>
+      </div>
+
+      <!-- Dynamic Role Recommendation Cards -->
+      <div id="rolePanel" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
+    </div>
+  </section>
+
+  <!-- Four Core Services Matrix -->
+  <section id="services" class="max-w-6xl mx-auto px-4 sm:px-6 pb-16">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+      <div>
+        <div class="text-sm font-bold tracking-wider text-[#9A6F22] mb-1.5">銀家 EnJoy 四大服務</div>
+        <h2 class="font-serif-tc font-black text-2xl sm:text-3xl lg:text-4xl text-[#0B2C4D]">一個入口，串聯四個安心工具</h2>
+      </div>
+      <p class="text-base text-slate-700 max-w-md">從新聞、地圖、進修到休閒陪伴，四個子站彼此互通，手機點開就能直接用。</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <!-- 1. 長照日報（愛馬仕橘） -->
+      <article class="card-lift bg-white rounded-[28px] border border-[#FDBA74]/80 overflow-hidden flex flex-col">
+        <div class="h-2 bg-[#EA580C]"></div>
+        <div class="p-6 sm:p-7 flex flex-col sm:flex-row gap-5 flex-1">
+          <div class="sm:w-40 sm:h-40 w-full h-52 shrink-0 rounded-2xl overflow-hidden border border-[#C99A4A]/45 bg-[#FFF7ED]">
+            <img src="/assets/home/news.webp" alt="銀家長照日報暖色插畫" width="640" height="640" loading="lazy" class="w-full h-full object-cover" />
+          </div>
+          <div class="flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center flex-wrap gap-2 mb-2">
+                <span class="px-3 py-1 rounded-full text-sm font-bold bg-[#EA580C] text-white">每日 3 分鐘</span>
+                <span class="text-sm font-bold text-[#C2410C]">news.enjoycare.tw</span>
+              </div>
+              <h3 class="font-serif-tc font-black text-2xl text-[#9A3412] mb-2">銀家長照日報</h3>
+              <p class="text-base text-slate-700 leading-relaxed mb-3">
+                彙整臺灣與國際長照政策、補助重點、失智照護實務與研究趨勢，搭配白話小辭典與家屬行動建議。
+              </p>
+              <div class="flex flex-wrap gap-2 mb-4">
+                <span class="px-3 py-1 rounded-lg text-sm font-bold bg-[#FFF7ED] text-[#9A3412] border border-[#FDBA74]"><span data-stat="news_total">700+</span> 篇長照報導</span>
+                <span class="px-3 py-1 rounded-lg text-sm font-bold bg-[#FFF7ED] text-[#9A3412] border border-[#FDBA74]">免費免登入</span>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5 pt-3 border-t border-slate-200">
+              <a href="https://news.enjoycare.tw/" target="_blank" rel="noopener noreferrer"
+                class="min-h-[48px] inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl text-base font-bold bg-[#EA580C] text-white hover:bg-[#C2410C] transition">
+                前往長照日報 <span aria-hidden="true">→</span>
+              </a>
+              <a href="https://news.enjoycare.tw/seo/" target="_blank" rel="noopener noreferrer"
+                class="min-h-[48px] inline-flex items-center justify-center px-4 py-2.5 rounded-xl text-sm font-bold text-[#9A3412] bg-[#FFF7ED] hover:bg-[#FFEDD5] transition">
+                專題與週報索引
+              </a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2. 長照地圖（湖綠色） -->
+      <article class="card-lift bg-white rounded-[28px] border border-[#86EFAC]/90 overflow-hidden flex flex-col">
+        <div class="h-2 bg-[#15803D]"></div>
+        <div class="p-6 sm:p-7 flex flex-col sm:flex-row gap-5 flex-1">
+          <div class="sm:w-40 sm:h-40 w-full h-52 shrink-0 rounded-2xl overflow-hidden border border-[#C99A4A]/45 bg-[#F0FDF4]">
+            <img src="/assets/home/map.webp" alt="銀家長照地圖暖色插畫" width="640" height="640" loading="lazy" class="w-full h-full object-cover" />
+          </div>
+          <div class="flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center flex-wrap gap-2 mb-2">
+                <span class="px-3 py-1 rounded-full text-sm font-bold bg-[#15803D] text-white">30 秒找機構</span>
+                <span class="text-sm font-bold text-[#15803D]">map.enjoycare.tw</span>
+              </div>
+              <h3 class="font-serif-tc font-black text-2xl text-[#14532D] mb-2">銀家長照地圖</h3>
+              <p class="text-base text-slate-700 leading-relaxed mb-3">
+                整理自衛福部公開資料，涵蓋全台日照、住宿型長照機構與高齡住宅，可依生活圈、照護標籤與實地參觀 12 問並排比較。
+              </p>
+              <div class="flex flex-wrap gap-2 mb-4">
+                <span class="px-3 py-1 rounded-lg text-sm font-bold bg-[#F0FDF4] text-[#14532D] border border-[#86EFAC]"><span data-stat="map_total">3,000+</span> 家長照機構</span>
+                <span class="px-3 py-1 rounded-lg text-sm font-bold bg-[#F0FDF4] text-[#14532D] border border-[#86EFAC]">並排比較・免登入</span>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5 pt-3 border-t border-slate-200">
+              <a href="https://map.enjoycare.tw/" target="_blank" rel="noopener noreferrer"
+                class="min-h-[48px] inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl text-base font-bold bg-[#15803D] text-white hover:bg-[#166534] transition">
+                開啟長照地圖 <span aria-hidden="true">→</span>
+              </a>
+              <a href="https://map.enjoycare.tw/seo/" target="_blank" rel="noopener noreferrer"
+                class="min-h-[48px] inline-flex items-center justify-center px-4 py-2.5 rounded-xl text-sm font-bold text-[#14532D] bg-[#F0FDF4] hover:bg-[#DCFCE7] transition">
+                各縣市機構索引
+              </a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3. 長照課程（蒂芬妮藍） -->
+      <article class="card-lift bg-white rounded-[28px] border border-[#67E8F9]/90 overflow-hidden flex flex-col">
+        <div class="h-2 bg-[#0E7490]"></div>
+        <div class="p-6 sm:p-7 flex flex-col sm:flex-row gap-5 flex-1">
+          <div class="sm:w-40 sm:h-40 w-full h-52 shrink-0 rounded-2xl overflow-hidden border border-[#C99A4A]/45 bg-[#ECFEFF]">
+            <img src="/assets/home/course.webp" alt="銀家長照課程暖色插畫" width="640" height="640" loading="lazy" class="w-full h-full object-cover" />
+          </div>
+          <div class="flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center flex-wrap gap-2 mb-2">
+                <span class="px-3 py-1 rounded-full text-sm font-bold bg-[#0E7490] text-white">訓考 × 120 點積分</span>
+                <span class="text-sm font-bold text-[#0E7490]">course.enjoycare.tw</span>
+              </div>
+              <h3 class="font-serif-tc font-black text-2xl text-[#164E63] mb-2">銀家長照課程</h3>
+              <p class="text-base text-slate-700 leading-relaxed mb-3">
+                一次查詢全台照服員職訓（公自費快篩）、長照小卡 120 點續證積分、大專碩專班與精選照護公開課影音。
+              </p>
+              <div class="flex flex-wrap gap-2 mb-4">
+                <span class="px-3 py-1 rounded-lg text-sm font-bold bg-[#ECFEFF] text-[#164E63] border border-[#67E8F9]"><span data-stat="course_total">200+</span> 筆課程</span>
+                <span class="px-3 py-1 rounded-lg text-sm font-bold bg-[#ECFEFF] text-[#164E63] border border-[#67E8F9]"><span data-stat="video_total">120+</span> 部公開課影音</span>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5 pt-3 border-t border-slate-200">
+              <a href="https://course.enjoycare.tw/" target="_blank" rel="noopener noreferrer"
+                class="min-h-[48px] inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl text-base font-bold bg-[#0E7490] text-white hover:bg-[#155E75] transition">
+                查找長照課程 <span aria-hidden="true">→</span>
+              </a>
+              <a href="https://course.enjoycare.tw/seo/" target="_blank" rel="noopener noreferrer"
+                class="min-h-[48px] inline-flex items-center justify-center px-4 py-2.5 rounded-xl text-sm font-bold text-[#164E63] bg-[#ECFEFF] hover:bg-[#CFFAFE] transition">
+                全台課程總索引
+              </a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 4. 樂活小鎮（金黃色） -->
+      <article class="card-lift bg-white rounded-[28px] border border-[#FCD34D]/90 overflow-hidden flex flex-col">
+        <div class="h-2 bg-[#D97706]"></div>
+        <div class="p-6 sm:p-7 flex flex-col sm:flex-row gap-5 flex-1">
+          <div class="sm:w-40 sm:h-40 w-full h-52 shrink-0 rounded-2xl overflow-hidden border border-[#C99A4A]/45 bg-[#FFFBEB]">
+            <img src="/assets/home/play.webp" alt="銀家樂活小鎮暖色插畫" width="640" height="640" loading="lazy" class="w-full h-full object-cover" />
+          </div>
+          <div class="flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center flex-wrap gap-2 mb-2">
+                <span class="px-3 py-1 rounded-full text-sm font-bold bg-[#D97706] text-white">一起玩才是贏家</span>
+                <span class="text-sm font-bold text-[#B45309]">play.enjoycare.tw</span>
+              </div>
+              <h3 class="font-serif-tc font-black text-2xl text-[#78350F] mb-2">銀家樂活小鎮</h3>
+              <p class="text-base text-slate-700 leading-relaxed mb-3">
+                專為 55+ 長輩設計的高齡友善休閒遊戲館：台灣 16 張麻將、象棋、五子棋、消消樂與療癒水族館，大字護眼、免下載即開即玩。
+              </p>
+              <div class="flex flex-wrap gap-2 mb-4">
+                <span class="px-3 py-1 rounded-lg text-sm font-bold bg-[#FFFBEB] text-[#78350F] border border-[#FCD34D]">5 大益智遊戲館</span>
+                <span class="px-3 py-1 rounded-lg text-sm font-bold bg-[#FFFBEB] text-[#78350F] border border-[#FCD34D]">免下載・一鍵試玩</span>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5 pt-3 border-t border-slate-200">
+              <a href="https://play.enjoycare.tw/" target="_blank" rel="noopener noreferrer"
+                class="min-h-[48px] inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl text-base font-bold bg-[#D97706] text-white hover:bg-[#B45309] transition">
+                進入樂活小鎮 <span aria-hidden="true">→</span>
+              </a>
+              <span class="text-sm font-semibold text-slate-600">手機・平板・電腦皆適用</span>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Unified EnjoyPass Section -->
+  <section id="pass" class="bg-[#0B2C4D] text-white py-14 sm:py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-6 space-y-5">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-[#C99A4A]/60 text-sm font-bold text-[#FDE68A]">
+            銀家通行證・四站單一帳號互通
+          </div>
+          <h2 class="font-serif-tc font-black text-2xl sm:text-3xl leading-snug">
+            公開資訊永遠免費免登入，<br />登入後四站收藏一鍵帶著走
+          </h2>
+          <p class="text-base text-slate-200 leading-relaxed">
+            銀家 EnJoy 不強迫註冊即可查詢全部公開資料。當您需要跨手機與電腦保存收藏的長照機構、剪報文章、課程進度與大字偏好時，點右上角「我的銀家」用 LINE 或 Google 登入一次即可暢行四站。
+          </p>
+
+          <div class="inline-flex p-1.5 rounded-2xl bg-white/10 border border-white/20">
+            <button type="button" data-pass-mode="guest" class="pass-mode-btn min-h-[48px] px-5 py-2 rounded-xl text-sm sm:text-base font-bold bg-white text-[#0B2C4D] transition cursor-pointer">
+              免登入訪客
+            </button>
+            <button type="button" data-pass-mode="member" class="pass-mode-btn min-h-[48px] px-5 py-2 rounded-xl text-sm sm:text-base font-bold text-slate-100 hover:text-white transition cursor-pointer">
+              銀家通行證會員
+            </button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <div id="passPreviewCard" class="rounded-3xl bg-white/10 backdrop-blur-md border border-[#C99A4A]/50 p-6 sm:p-7 space-y-4"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Brand Philosophy & Trust Footer -->
+  <footer id="vision" class="bg-[#F4EFE6] border-t border-[#C99A4A]/35 pt-12 pb-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-[#C99A4A]/30">
+        <div class="md:col-span-5 space-y-4">
+          <div class="flex items-center gap-3">
+            <img src="/assets/icon-192.png" alt="銀家 EnJoy" width="44" height="44" loading="lazy"
+              class="w-11 h-11 rounded-xl bg-white p-0.5 border border-[#C99A4A]/70" />
+            <div class="font-serif-tc font-black text-xl text-[#0B2C4D]">銀家 EnJoy</div>
+          </div>
+          <p class="text-base text-slate-700 leading-relaxed">
+            以高齡友善為核心，將散落各地的長照政策新聞、機構資訊、進修資源與益智遊戲整理為溫暖易懂的數位服務，陪台灣家庭走過每一段照顧與樂活旅程。
+          </p>
+          <a href="tel:1966"
+            class="min-h-[48px] inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-[#C99A4A]/55 text-sm sm:text-base font-bold text-[#0B2C4D] hover:bg-[#FFFBF2] transition">
+            政府長照服務申請：直撥 <span class="text-[#15803D] underline underline-offset-2">1966 長照專線</span>
+          </a>
+        </div>
+
+        <div class="md:col-span-3 space-y-2">
+          <h4 class="text-sm font-black tracking-wider text-[#0B2C4D] mb-2">四大服務入口</h4>
+          <ul class="space-y-1 text-base font-medium text-slate-700">
+            <li><a href="https://news.enjoycare.tw/" target="_blank" rel="noopener noreferrer" class="min-h-[48px] inline-flex items-center hover:text-[#EA580C]">銀家長照日報</a></li>
+            <li><a href="https://map.enjoycare.tw/" target="_blank" rel="noopener noreferrer" class="min-h-[48px] inline-flex items-center hover:text-[#15803D]">銀家長照地圖</a></li>
+            <li><a href="https://course.enjoycare.tw/" target="_blank" rel="noopener noreferrer" class="min-h-[48px] inline-flex items-center hover:text-[#0E7490]">銀家長照課程</a></li>
+            <li><a href="https://play.enjoycare.tw/" target="_blank" rel="noopener noreferrer" class="min-h-[48px] inline-flex items-center hover:text-[#D97706]">銀家樂活小鎮</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-4 space-y-2">
+          <h4 class="text-sm font-black tracking-wider text-[#0B2C4D] mb-2">各站專題索引</h4>
+          <ul class="space-y-1 text-base font-medium text-slate-700">
+            <li><a href="/seo/" class="min-h-[48px] inline-flex items-center hover:text-[#0B2C4D] font-bold">銀家全站長照攻略與常見問題</a></li>
+            <li><a href="https://news.enjoycare.tw/seo/" target="_blank" rel="noopener noreferrer" class="min-h-[48px] inline-flex items-center hover:text-[#EA580C]">長照政策專題與每週重點回顧</a></li>
+            <li><a href="https://map.enjoycare.tw/seo/" target="_blank" rel="noopener noreferrer" class="min-h-[48px] inline-flex items-center hover:text-[#15803D]">各縣市長照機構與日照中心目錄</a></li>
+            <li><a href="https://course.enjoycare.tw/seo/" target="_blank" rel="noopener noreferrer" class="min-h-[48px] inline-flex items-center hover:text-[#0E7490]">全台照服員職訓、積分與公開課索引</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-sm text-slate-600">
+        <div>© 2026 銀家 EnJoy · enjoycare.tw — 讓長照資訊更好懂、查詢更方便、生活更好玩</div>
+        <div>全站公開內容 100% 免費瀏覽</div>
+      </div>
+    </div>
   </footer>
+
+  <script>
+    (function () {
+      // 1. Senior Large Font Toggle (20px+ body when enabled)
+      var btnFont = document.getElementById('btnFontToggle');
+      var fontLabel = document.getElementById('fontToggleLabel');
+      var isSenior = false;
+      try {
+        isSenior = localStorage.getItem('enjoycare_home_senior_font') === '1';
+      } catch (e) {}
+
+      function applyFont() {
+        document.body.classList.toggle('senior-font', isSenior);
+        if (btnFont) btnFont.setAttribute('aria-pressed', isSenior ? 'true' : 'false');
+        if (fontLabel) fontLabel.textContent = isSenior ? '恢復標準字' : '放大字體';
+        var fls = document.getElementById('fontToggleLabelS'); if (fls) fls.textContent = isSenior ? '標準字' : '大字';
+      }
+      applyFont();
+
+      if (btnFont) {
+        btnFont.addEventListener('click', function () {
+          isSenior = !isSenior;
+          try {
+            localStorage.setItem('enjoycare_home_senior_font', isSenior ? '1' : '0');
+          } catch (e) {}
+          applyFont();
+        });
+      }
+
+      // 2. Mobile Menu Toggle
+      var btnMenu = document.getElementById('btnMobileMenu');
+      var mobileMenu = document.getElementById('mobileMenu');
+      if (btnMenu && mobileMenu) {
+        btnMenu.addEventListener('click', function () {
+          var isOpen = mobileMenu.classList.toggle('hidden') === false;
+          btnMenu.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        });
+        document.querySelectorAll('.mobile-nav-link').forEach(function (el) {
+          el.addEventListener('click', function () {
+            mobileMenu.classList.add('hidden');
+            btnMenu.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      // 3. Interactive Role Router
+      var ROLE_DATA = {
+        family: [
+          {
+            step: '步驟 01',
+            badge: '找機構',
+            color: '#15803D',
+            bg: '#F0FDF4',
+            title: '30 秒篩選住家附近長照機構',
+            desc: '依生活圈、失智與管路照護需求快速篩選日照與住宿型機構，直接帶著「實地參觀 12 問」去現場了解。',
+            cta: '開啟銀家長照地圖',
+            url: 'https://map.enjoycare.tw/'
+          },
+          {
+            step: '步驟 02',
+            badge: '懂政策',
+            color: '#EA580C',
+            bg: '#FFF7ED',
+            title: '3 分鐘看懂長照補助與新聞',
+            desc: '白話整理住宿補助、聘僱看護與居家醫療政策變動，不再被公文術語搞糊塗。',
+            cta: '閱讀銀家長照日報',
+            url: 'https://news.enjoycare.tw/'
+          },
+          {
+            step: '步驟 03',
+            badge: '學照顧',
+            color: '#0E7490',
+            bg: '#ECFEFF',
+            title: '免費觀看精選照護公開課影音',
+            desc: '翻身移位、吞嚥管灌、失智溝通都有示範影片，在家用手機就能隨時複習。',
+            cta: '觀看精選公開課',
+            url: 'https://course.enjoycare.tw/?tab=videos'
+          }
+        ],
+        pro: [
+          {
+            step: '步驟 01',
+            badge: '訓考與積分',
+            color: '#0E7490',
+            bg: '#ECFEFF',
+            title: '快篩公費職訓與 120 點長照積分',
+            desc: '依縣市、公自費與課程類型一次查詢開班資訊、特殊訓練與大專碩專班進修管道。',
+            cta: '查找銀家長照課程',
+            url: 'https://course.enjoycare.tw/'
+          },
+          {
+            step: '步驟 02',
+            badge: '每日情報',
+            color: '#EA580C',
+            bg: '#FFF7ED',
+            title: '掌握台日歐美照護趨勢與研究',
+            desc: '每天早上 3 分鐘追蹤長照政策、實務案例與國際介護新知，工作交流更有底氣。',
+            cta: '追蹤長照日報',
+            url: 'https://news.enjoycare.tw/'
+          },
+          {
+            step: '步驟 03',
+            badge: '機構查詢',
+            color: '#15803D',
+            bg: '#F0FDF4',
+            title: '查詢全台長照機構分布與特色',
+            desc: '快速檢視各縣市日照與住宿型機構資訊與服務標籤，掌握在地長照資源版圖。',
+            cta: '瀏覽長照地圖',
+            url: 'https://map.enjoycare.tw/'
+          }
+        ],
+        senior: [
+          {
+            step: '步驟 01',
+            badge: '動腦玩樂',
+            color: '#D97706',
+            bg: '#FFFBEB',
+            title: '免下載，點開就玩 5 大樂齡遊戲',
+            desc: '台灣 16 張麻將、象棋、五子棋、消消樂與療癒水族館，大字清晰好按、每天動動腦。',
+            cta: '進入銀家樂活小鎮',
+            url: 'https://play.enjoycare.tw/'
+          },
+          {
+            step: '步驟 02',
+            badge: '樂活新知',
+            color: '#EA580C',
+            bg: '#FFF7ED',
+            title: '大字閱讀健康老化與生活資訊',
+            desc: '支援一鍵放大字體，輕鬆了解健康老化、社區據點活動與退休生活實用新聞。',
+            cta: '看樂活專題報導',
+            url: 'https://news.enjoycare.tw/seo/active-aging-lohas.html'
+          },
+          {
+            step: '步驟 03',
+            badge: '終身學習',
+            color: '#0E7490',
+            bg: '#ECFEFF',
+            title: '免費觀看高齡健康公開課影音',
+            desc: '精選高齡保健、肌力維持與失智預防公開影片，隨時在家輕鬆學習。',
+            cta: '逛免費公開課',
+            url: 'https://course.enjoycare.tw/?tab=videos'
+          }
+        ]
+      };
+
+      var rolePanel = document.getElementById('rolePanel');
+      var roleTabs = document.querySelectorAll('.role-tab');
+
+      function renderRole(roleKey) {
+        var items = ROLE_DATA[roleKey] || ROLE_DATA.family;
+        if (!rolePanel) return;
+        rolePanel.innerHTML = items.map(function (it) {
+          return (
+            '<div class="rounded-2xl p-5 border border-slate-200 bg-[#FAF8F5] flex flex-col justify-between gap-4">' +
+              '<div>' +
+                '<div class="flex items-center justify-between gap-2 mb-2.5">' +
+                  '<span class="text-sm font-black tracking-wider text-slate-600">' + it.step + '</span>' +
+                  '<span class="px-3 py-1 rounded-full text-sm font-bold" style="background:' + it.bg + ';color:' + it.color + '">' + it.badge + '</span>' +
+                '</div>' +
+                '<h3 class="font-serif-tc font-bold text-xl text-[#0B2C4D] mb-2">' + it.title + '</h3>' +
+                '<p class="text-base text-slate-700 leading-relaxed">' + it.desc + '</p>' +
+              '</div>' +
+              '<a href="' + it.url + '" target="_blank" rel="noopener noreferrer" ' +
+                'class="min-h-[48px] inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-base font-bold text-white transition hover:opacity-90" ' +
+                'style="background:' + it.color + '">' +
+                it.cta + ' <span aria-hidden="true">→</span>' +
+              '</a>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      roleTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var role = tab.getAttribute('data-role');
+          roleTabs.forEach(function (t) {
+            var active = t === tab;
+            t.classList.toggle('role-tab-active', active);
+            t.classList.toggle('bg-[#FAF8F5]', !active);
+            t.classList.toggle('text-slate-800', !active);
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          renderRole(role);
+        });
+      });
+      renderRole('family');
+
+      // 4. EnjoyPass Preview Switcher
+      var PASS_MODES = {
+        guest: {
+          title: '免登入訪客即可享有的公開服務',
+          badge: '零門檻・隨時開啟',
+          items: [
+            ['完整查詢全台長照與高齡居住機構資訊', '不鎖電話與地址，直接並排比較'],
+            ['免費閱讀每日台灣 × 國際長照日報', '方便轉傳 LINE 家族群組討論'],
+            ['免費篩選長照課程與觀看公開課影音', '公費、自費與縣市一鍵快篩'],
+            ['樂活小鎮 5 大益智遊戲一鍵試玩', '長輩不用記密碼也能立刻開心玩']
+          ]
+        },
+        member: {
+          title: '銀家通行證（LINE / Google 一鍵登入）',
+          badge: '四站同步・跨裝置保存',
+          items: [
+            ['跨裝置同步收藏機構、參觀筆記與日報剪報', '手機查完、回家用電腦跟家人討論'],
+            ['紀錄 120 點長照積分進度與課程收藏', '換證準備更有條理，不漏修項目'],
+            ['四站共用大字護眼偏好與個人家鄉設定', '切換子站自動套用舒適的字級'],
+            ['點右上角「我的銀家」一鍵開啟通行證', '日報、地圖、課程、小鎮無縫串聯']
+          ]
+        }
+      };
+
+      var passCard = document.getElementById('passPreviewCard');
+      var passBtns = document.querySelectorAll('.pass-mode-btn');
+
+      function renderPass(mode) {
+        var data = PASS_MODES[mode] || PASS_MODES.guest;
+        if (!passCard) return;
+        passCard.innerHTML =
+          '<div class="flex items-center justify-between flex-wrap gap-2 pb-3 border-b border-white/20">' +
+            '<div class="font-serif-tc font-bold text-xl text-white">' + data.title + '</div>' +
+            '<span class="px-3 py-1 rounded-full text-sm font-bold bg-[#C99A4A]/30 text-[#FDE68A] shrink-0">' + data.badge + '</span>' +
+          '</div>' +
+          '<ul class="space-y-3.5">' +
+            data.items.map(function (row) {
+              return (
+                '<li class="flex items-start gap-3">' +
+                  '<span class="w-7 h-7 rounded-full bg-[#C99A4A] text-[#0B2C4D] font-black text-sm flex items-center justify-center shrink-0 mt-0.5" aria-hidden="true">✓</span>' +
+                  '<div>' +
+                    '<div class="text-base font-bold text-white">' + row[0] + '</div>' +
+                    '<div class="text-sm text-slate-200 mt-0.5">' + row[1] + '</div>' +
+                  '</div>' +
+                '</li>'
+              );
+            }).join('') +
+          '</ul>';
+      }
+
+      passBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var mode = btn.getAttribute('data-pass-mode');
+          passBtns.forEach(function (b) {
+            var active = b === btn;
+            b.classList.toggle('bg-white', active);
+            b.classList.toggle('text-[#0B2C4D]', active);
+            b.classList.toggle('text-slate-100', !active);
+          });
+          renderPass(mode);
+        });
+      });
+      renderPass('guest');
+    })();
+  </script>
+<!-- 【請保留】v1.1 Claude：首頁數字自動更新＋「我的銀家」面板 -->
+<style>
+#epHomeSheet{position:fixed;inset:0;z-index:100;display:none;align-items:flex-end;justify-content:center;background:rgba(11,44,77,.45)}
+#epHomeSheet.show{display:flex}
+#epHomeSheet .eph-card{width:100%;max-width:520px;max-height:90vh;overflow:auto;background:#FAF8F5;border-radius:24px 24px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(11,44,77,.25)}
+@media (min-width:640px){#epHomeSheet{align-items:center}#epHomeSheet .eph-card{border-radius:24px}}
+#epHomeSheet h2{margin:0;font-size:24px;font-weight:900;color:#0B2C4D}
+#epHomeSheet .eph-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+#epHomeSheet .eph-x{min-height:48px;padding:0 16px;border-radius:999px;border:1px solid #C99A4A;background:#fff;color:#0B2C4D;font-size:17px;font-weight:800;cursor:pointer}
+#epHomeSheet p{margin:0 0 14px;font-size:17px;line-height:1.65;color:#334155}
+#epHomeSheet a.eph-go{display:flex;align-items:center;gap:12px;min-height:64px;margin-top:10px;padding:10px 16px;border-radius:18px;background:#fff;border:2px solid var(--c);color:#0B2C4D;text-decoration:none;font-size:19px;font-weight:900}
+#epHomeSheet a.eph-go i{font-style:normal;width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:var(--c);color:#fff;font-size:20px;flex:none}
+#epHomeSheet a.eph-go small{display:block;font-size:15px;font-weight:600;color:#475569}
+#epHomeSheet .eph-note{margin-top:14px;font-size:15px;font-weight:700;color:#047857;text-align:center}
+</style>
+<div id="epHomeSheet" role="dialog" aria-modal="true" aria-labelledby="ephTitle">
+  <div class="eph-card">
+    <div class="eph-top"><h2 id="ephTitle">我的銀家</h2><button type="button" class="eph-x" id="ephClose">✕ 關閉</button></div>
+    <p>銀家四個網站共用<b>同一個帳號</b>。在任何一站登入，收藏、字的大小和家鄉設定都會跟著你走。請選一站開始：</p>
+    <a class="eph-go" style="--c:#15803D" href="https://map.enjoycare.tw/"><i>📍</i><span>銀家長照地圖<small>收藏機構、參觀筆記</small></span></a>
+    <a class="eph-go" style="--c:#EA580C" href="https://news.enjoycare.tw/"><i>📰</i><span>銀家長照日報<small>收藏文章</small></span></a>
+    <a class="eph-go" style="--c:#0E7490" href="https://course.enjoycare.tw/"><i>🎓</i><span>銀家長照課程<small>收藏課程、積分進度</small></span></a>
+    <a class="eph-go" style="--c:#D97706" href="https://play.enjoycare.tw/"><i>🎮</i><span>銀家樂活小鎮<small>銀幣、造型、遊戲紀錄</small></span></a>
+    <div class="eph-note">👍 建議固定用 LINE 登入，換手機紀錄也不會不見</div>
+  </div>
+</div>
+<script>
+(function () {
+  // 「我的銀家」：首頁本身不登入，帶使用者到任一子站登入（四站共用帳號）
+  var sh = document.getElementById('epHomeSheet'), btn = document.getElementById('btnHomeMember'), last = null;
+  function open() { last = document.activeElement; sh.classList.add('show'); document.body.style.overflow = 'hidden'; var x = document.getElementById('ephClose'); x && x.focus(); }
+  function close() { sh.classList.remove('show'); document.body.style.overflow = ''; if (last && last.focus) last.focus(); }
+  if (btn) btn.addEventListener('click', open);
+  document.getElementById('ephClose').addEventListener('click', close);
+  sh.addEventListener('click', function (e) { if (e.target === sh) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && sh.classList.contains('show')) close(); });
+
+  // 首頁數字：讀各子站公開資料，失敗就保留預設約數
+  function get(u) {
+    return Promise.race([
+      fetch(u, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }),
+      new Promise(function (_, no) { setTimeout(no, 6000); })
+    ]);
+  }
+  function put(k, n, plus) {
+    n = Number(n); if (!isFinite(n) || n <= 0) return;
+    var t = n.toLocaleString('zh-TW') + (plus ? '+' : '');
+    document.querySelectorAll('[data-stat="' + k + '"]').forEach(function (el) { el.textContent = t; });
+  }
+  get('https://map.enjoycare.tw/data/meta.json').then(function (d) { put('map_total', d.totalCount); }).catch(function () {});
+  get('https://news.enjoycare.tw/data/stats.json').then(function (d) {
+    var s = 0; (d.daily || []).forEach(function (x) { s += Number(x.total) || 0; });
+    put('news_total', Math.floor(s / 10) * 10, true);
+  }).catch(function () {});
+  get('https://course.enjoycare.tw/data/manifest.json').then(function (d) {
+    put('course_total', (Number(d.training_count) || 0) + (Number(d.academic_count) || 0));
+    put('video_total', d.video_count || d.videos_count);
+  }).catch(function () {});
+})();
+</script>
+
 </body>
 </html>
