@@ -294,6 +294,15 @@ def esc(s: str) -> str:
     return html.escape(s, quote=True)
 
 
+GA_SNIPPET = """<!-- 【請保留】GA4（enjoy-casual 資源 / enjoycare-home 串流）；只在正式站送資料 -->
+<script>
+(function(){if(location.hostname!=='enjoycare.tw')return;
+var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-6HX7ERNL9W';document.head.appendChild(s);
+window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag('js',new Date());gtag('config','G-6HX7ERNL9W');})();
+</script>
+"""
+
+
 def base_styles() -> str:
     return """
     :root{--paper:#FAF8F5;--navy:#0B2C4D;--gold:#C99A4A;--ink:#1E293B;--muted:#475569;--border:#E6DFD2}
@@ -467,7 +476,7 @@ def build_detail_page(p: dict) -> str:
 {ld_json}
   </script>
   <style>{base_styles()}</style>
-</head>
+{GA_SNIPPET}</head>
 <body style="--accent:{p['accent']};--accent-bg:{p['accent_bg']}">
 {render_header()}
   <main class="wrap">
@@ -552,7 +561,7 @@ def build_index_page() -> str:
 {ld_json}
   </script>
   <style>{base_styles()}</style>
-</head>
+{GA_SNIPPET}</head>
 <body style="--accent:#0B2C4D;--accent-bg:#F1F5F9">
 {render_header()}
   <main class="wrap">
