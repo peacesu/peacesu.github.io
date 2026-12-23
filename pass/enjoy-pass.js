@@ -13,8 +13,8 @@
 (function () {
   'use strict';
   if (window.EnjoyPass && window.EnjoyPass.version) return;
-  var VERSION = '2.1.2';
-  var TOWN = 'https://play.enjoycare.tw/';
+  var VERSION = '2.2.0';
+  var TOWN = 'https://play.enjoycare.tw/', MAIL = 'peacesu@muse.ai';
   var SITES = {
     course: { name: '長照課程', url: 'https://course.enjoycare.tw/', color: '#0E7490', soft: '#ECFEFF' },
     map: { name: '長照地圖', url: 'https://map.enjoycare.tw/', color: '#0F766E', soft: '#ECFDF5' },
@@ -198,6 +198,11 @@
       '.ep-out svg{width:20px;height:20px}',
       '.ep-foot{margin:14px 0 0;text-align:center;font-size:.75em;color:#A8A29E}',
       '.ep-toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:2147483001;background:#1C1917;color:#fff;padding:14px 20px;border-radius:16px;font-size:17px;font-family:inherit;max-width:90vw;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.25);animation:ep-up .2s ease-out}',
+      '.ep-off{background:#FFF1F0;border:2px solid #E5A19A;border-radius:18px;padding:14px 16px;margin:0 0 14px;color:#5B1A14;font-size:17px;line-height:1.6}',
+      '.ep-off b{display:block;font-size:18px}.ep-off p{margin:6px 0 0}.ep-off a{color:#8A1F14;font-weight:700}',
+      '.ep-offwrap{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(15,23,42,.5);font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}',
+      '.ep-offbox{background:#fff;border-radius:22px;padding:18px;max-width:440px;width:100%;max-height:86vh;overflow:auto}',
+      '.ep-offbox button{width:100%;min-height:54px;border:0;border-radius:16px;background:#1E5488;color:#fff;font-family:inherit;font-size:18px;font-weight:800;cursor:pointer}',
       '.ep-load{padding:60px 0;text-align:center;color:#78716C}',
       '.ep-load i{display:block;width:34px;height:34px;margin:0 auto 12px;border-radius:50%;border:3px solid #E7E5E4;border-top-color:var(--ep-c);animation:ep-spin .8s linear infinite}',
       '@keyframes ep-spin{to{transform:rotate(360deg)}}',
@@ -238,16 +243,18 @@
     document.addEventListener('keydown', onKey);
     var box = ov.querySelector('.ep-box');
     try { if (H.isBig && H.isBig()) box.classList.add('big'); } catch (e) { }
-    var doc = null, player = null;
+    var doc = null, player = null, off = '';
     try {
       var r = await Promise.all([
         (H.cached && H.cached()) ? Promise.resolve(H.cached()) : H.get('users/' + u.uid).catch(function () { return null; }),
-        H.get('players/' + u.uid).catch(function () { return null; })
+        H.get('players/' + u.uid).catch(function () { return null; }),
+        siteOff(H, u, true)
       ]);
-      doc = r[0] || {}; player = r[1];
+      doc = r[0] || {}; player = r[1]; off = r[2];
     } catch (e) { doc = {}; }
     if (!document.getElementById('ep-ov')) return;
     render(H, u, site, box, doc, player);
+    if (off) box.querySelector('.ep-bd').insertAdjacentHTML('afterbegin', offHTML(off));
   }
 
   function render(H, u, site, box, d, player) {
@@ -332,8 +339,25 @@
         applyBig(H, fs === 'large');
         if (city && city !== prof.homeCity && H.applyHome) { try { H.applyHome(city, CITY_NAME[city]); } catch (e) { } }
         toast(firstHome ? '已儲存！下次進樂活小鎮，就會收到「' + CITY_NAME[city] + '」背景' : '設定已儲存，四站都會套用');
-      } catch (e) { toast('儲存沒有成功，請稍後再試'); }
+      } catch (e) { toast(S.off && S.off.why ? '你的帳號目前不能修改設定' : '儲存沒有成功，請稍後再試'); }
     });
+  }
+
+  // 跨站停用（管理員在後台設定，存在 ctrl/<UID>）：停用者仍可瀏覽，但不能同步收藏、改設定、寫評價；資料庫規則也會擋
+  async function siteOff(H, u, fresh) {
+    if (!fresh && S.off && S.off.uid === u.uid) return S.off.why;
+    var why = '';
+    try { var c = await H.get('ctrl/' + u.uid); if (c && c.siteBan) why = c.siteWhy || '違反使用規範'; } catch (e) { return ''; }
+    S.off = { uid: u.uid, why: why }; return why;
+  }
+  function offHTML(why) {
+    return '<div class="ep-off" role="alert"><b>你的帳號目前不能同步收藏、改設定或寫評價</b><p>原因：' + esc(why) + '</p><p>新聞、機構和課程還是可以正常瀏覽，以前的收藏也都還在。</p><p>有疑問請寫信到 <a href="mailto:' + MAIL + '">' + MAIL + '</a></p></div>';
+  }
+  function showOff(why) {
+    var k = 'ep_off_seen'; try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, '1'); } catch (e) { }
+    css();
+    var o = document.createElement('div'); o.className = 'ep-offwrap'; o.innerHTML = '<div class="ep-offbox">' + offHTML(why) + '<button type="button">知道了</button></div>';
+    o.querySelector('button').addEventListener('click', function () { o.remove(); }); document.body.appendChild(o); o.querySelector('button').focus();
   }
 
   // 登入後套用四站共用設定（字的大小、家鄉縣市）：只在雲端設定和這台裝置上次套用的不同時才改，避免蓋掉你在這一站自己按的大字
@@ -341,6 +365,7 @@
     var u = H.user && H.user(); if (!u) return null;
     var d = null;
     try { d = (H.cached && H.cached()) || await H.get('users/' + u.uid); } catch (e) { }
+    if (H.site !== 'town') siteOff(H, u).then(function (why) { if (why) showOff(why); });
     var p = (d && d.profile) || {};
     try {
       var last = localStorage.getItem('ep_fs');
