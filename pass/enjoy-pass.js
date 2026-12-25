@@ -6,14 +6,14 @@
  *   get(path): 讀一份文件，回傳資料或 null；set(path, data): 合併寫入（merge）
  *   signOut(): 登出；fallback(): 通行證載入失敗時打開各站原本的會員選單
  *   isBig() / setBig(on): 各站大字模式；applyHome(cityKey): 家鄉縣市套用（選用）
- *   cached(): 這一站已經讀過的 users/{uid}（選用，省一次讀取）
+ *   cached(): 這一站已經讀過的 users/{uid}（選用；登入後套用設定時用，打開通行證時只在讀不到雲端才用）
  * 資料：users/{uid}（四站共用）＋ players/{uid}（樂活小鎮，只有本人讀得到）。
- * 版本：見 EnjoyPass.version。改版時一併改各站載入器的 ?v= 版本號。
+ * 版本：見 EnjoyPass.version。改版只要更新這一支；各站載入器的 ?v= 不用跟著改（拿到的都是最新檔，舊快取約 10 分鐘會更新）。
  */
 (function () {
   'use strict';
   if (window.EnjoyPass && window.EnjoyPass.version) return;
-  var VERSION = '2.2.0';
+  var VERSION = '2.3.0';
   var TOWN = 'https://play.enjoycare.tw/', MAIL = 'peacesu@muse.ai';
   var SITES = {
     course: { name: '長照課程', url: 'https://course.enjoycare.tw/', color: '#0E7490', soft: '#ECFEFF' },
@@ -31,6 +31,9 @@
   CITIES.forEach(function (c) { BG_NAME[c[0]] = c[1]; });
 
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  // 網址一定要是 http(s) 開頭才能點；不是就改連到那一站的首頁
+  var link = function (u, home) { u = String(u == null ? '' : u).trim(); return /^https?:\/\//i.test(u) ? u : home; };
+  var arr0 = function (x) { return Array.isArray(x) ? x.filter(function (i) { return i && typeof i === 'object'; }) : []; };
   var pad = function (n) { return (n < 10 ? '0' : '') + n; };
   var ymd = function (d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
   function defaultBg() { var d = new Date(), m = d.getMonth() + 1, day = d.getDate(); if (m === 12 || m === 1) return 'christmas'; if (m === 2) return 'cny'; return 'summer'; }
@@ -39,11 +42,11 @@
     if (/line/i.test(p)) return 'line'; if (/google/i.test(p)) return 'google'; return p ? 'other' : 'other';
   }
   // 樂活小鎮：等級公式與小鎮相同（lvNeed = 60 + 40 × min(L, 30)）
-  function lvOf(xp) { var L = 1, cur = xp || 0; while (cur >= 60 + 40 * Math.min(L, 30)) { cur -= 60 + 40 * Math.min(L, 30); L++; } return L; }
+  function lvOf(xp) { var L = 1, cur = Number(xp); if (!isFinite(cur)) cur = 0; while (L < 999 && cur >= 60 + 40 * Math.min(L, 30)) { cur -= 60 + 40 * Math.min(L, 30); L++; } return L; }
   function townSummary(p) {
     if (!p) return null;
     var lv = p.lv && typeof p.lv === 'object' ? lvOf(p.lv.xp || 0) : 1;
-    var bgUse = p.bg && p.bg.use && p.bg.use !== 'base' ? p.bg.use : defaultBg();
+    var bgUse = p.bg && p.bg.use && p.bg.use !== 'base' && /^[\w-]+$/.test(p.bg.use) ? p.bg.use : defaultBg();
     var mon = new Date(); mon.setDate(mon.getDate() - ((mon.getDay() + 6) % 7));
     var ws = ymd(mon), days = 0;
     if (p.brain && p.brain.days) for (var k in p.brain.days) if (k >= ws) days++;
@@ -56,13 +59,13 @@
   }
   function lists(d) {
     d = d || {};
-    var c = (d.courseData && d.courseData.savedItems) || [];
-    var m = (d.mapData && d.mapData.favoriteMeta) || [];
-    var n = (d.newsData && d.newsData.savedItems) || [];
+    var c = arr0(d.courseData && d.courseData.savedItems);
+    var m = arr0(d.mapData && d.mapData.favoriteMeta); if (!m.length) m = arr0(d.mapData && d.mapData.savedItems);
+    var n = arr0(d.newsData && d.newsData.savedItems);
     return {
-      course: c.map(function (x) { return { t: x.title || x.id, s: x.sub || '', u: x.url || SITES.course.url }; }),
-      map: m.map(function (x) { return { t: x.name || x.id, s: [x.county, x.district, x.subtype].filter(Boolean).join('・'), u: x.url || SITES.map.url }; }),
-      news: n.map(function (x) { return { t: x.title || x.id, s: x.sub || '', u: x.url || SITES.news.url }; })
+      course: c.map(function (x) { return { t: x.title || x.id, s: x.sub || '', u: link(x.url, SITES.course.url) }; }),
+      map: m.map(function (x) { return { t: x.name || x.title || x.id, s: [x.county, x.district, x.subtype].filter(Boolean).join('・') || x.sub || '', u: link(x.url, SITES.map.url) }; }),
+      news: n.map(function (x) { return { t: x.title || x.id, s: x.sub || '', u: link(x.url, SITES.news.url) }; })
     };
   }
 
@@ -89,7 +92,7 @@
     if (document.getElementById('ep-css')) return;
     var s = document.createElement('style'); s.id = 'ep-css';
     s.textContent = [
-      '.ep-ov{position:fixed;inset:0;z-index:2147483000;background:rgba(17,24,39,.5);display:flex;align-items:flex-end;justify-content:center;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei","Heiti TC",system-ui,sans-serif;-webkit-text-size-adjust:100%;animation:ep-fade .18s ease-out}',
+      '.ep-ov{box-sizing:border-box;position:fixed;inset:0;z-index:2147483000;background:rgba(17,24,39,.5);display:flex;align-items:flex-end;justify-content:center;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei","Heiti TC",system-ui,sans-serif;-webkit-text-size-adjust:100%;animation:ep-fade .18s ease-out}',
       '@media (min-width:640px){.ep-ov{align-items:center;padding:24px}}',
       '@keyframes ep-fade{from{opacity:0}}@keyframes ep-up{from{transform:translateY(40px);opacity:.4}}',
       '.ep-box{position:relative;background:#F6F5F2;color:#1C1917;width:100%;max-width:min(480px,100%);max-height:94%;display:flex;flex-direction:column;border-radius:28px 28px 0 0;box-shadow:0 -8px 40px rgba(0,0,0,.18);overflow:hidden;font-size:17px;line-height:1.5;animation:ep-up .24s cubic-bezier(.2,.8,.2,1)}',
@@ -226,6 +229,14 @@
   function close() { var o = document.getElementById('ep-ov'); if (o) o.remove(); if (S.unfit) { S.unfit(); S.unfit = null; } document.removeEventListener('keydown', onKey); try { document.documentElement.style.overflow = S.ovf || ''; } catch (e) { } }
   function onKey(e) { if (e.key === 'Escape') close(); }
 
+  // 打開通行證一律讀雲端最新的收藏和設定；網路不好或等超過 5 秒，才用這一站先前讀過的
+  function fresh(H, u) {
+    var old = function () { try { return (H.cached && H.cached()) || null; } catch (e) { return null; } };
+    var wait = new Promise(function (_, no) { setTimeout(no, 5000); });
+    var get = Promise.resolve().then(function () { return H.get('users/' + u.uid); });
+    return (old() ? Promise.race([get, wait]) : get).then(function (d) { return d || old(); }).catch(old);
+  }
+
   async function open(H) {
     var u = H.user && H.user(); if (!u) { if (H.fallback) H.fallback(); return; }
     var site = SITES[H.site] || SITES.course;
@@ -246,7 +257,7 @@
     var doc = null, player = null, off = '';
     try {
       var r = await Promise.all([
-        (H.cached && H.cached()) ? Promise.resolve(H.cached()) : H.get('users/' + u.uid).catch(function () { return null; }),
+        fresh(H, u),
         H.get('players/' + u.uid).catch(function () { return null; }),
         siteOff(H, u, true)
       ]);
@@ -260,15 +271,16 @@
   function render(H, u, site, box, d, player) {
     var prof = d.profile || {}, L = lists(d), T = townSummary(player);
     var pv = provider(u), pvTxt = pv === 'line' ? 'LINE 會員' : pv === 'google' ? 'Google 會員' : '銀家會員';
-    var name = prof.customNickname || (T && T.nick) || d.displayName || u.displayName || '銀家會員';
+    var nameOf = function () { return (d.profile || {}).customNickname || (T && T.nick) || d.displayName || u.displayName || '銀家會員'; }, name = nameOf();
     var total = L.course.length + L.map.length + L.news.length;
     var credit = (d.courseData && (d.courseData.creditTotal || d.courseData.creditsEarned)) || 0;
     var mid = H.site === 'course' ? '<b>' + fmt(credit) + '<small> / 120</small></b><span>換證積分</span>' : '<b>' + (T ? fmt(T.coins) : '—') + '</b><span>小鎮銀幣</span>';
     if (!S.tab) S.tab = H.site === 'map' ? 'map' : H.site === 'news' ? 'news' : H.site === 'town' ? 'town' : 'course';
     var tip = pv === 'line' ? '建議以後都用 LINE 登入，換手機紀錄也不會不見。' : pv === 'google' ? '你目前用 Google 登入。以後請都用 Google 登入，才看得到同一份紀錄。' : '';
     var tabs = [['course', '收藏課程', L.course.length, ICON.book], ['map', '收藏機構', L.map.length, ICON.home], ['news', '收藏新聞', L.news.length, ICON.news], ['town', '樂活小鎮', null, ICON.town]];
-    var init = String(name).trim().charAt(0) || '銀';
-    var av = u.photoURL ? '<img class="ep-av" src="' + esc(u.photoURL) + '" alt="" referrerpolicy="no-referrer">' : '<div class="ep-av">' + esc(init) + '</div>';
+    var first = function () { return Array.from(String(nameOf()).trim())[0] || '銀'; };
+    var photo = link(u.photoURL, '');
+    var av = photo ? '<img class="ep-av" src="' + esc(photo) + '" alt="" referrerpolicy="no-referrer">' : '<div class="ep-av">' + esc(first()) + '</div>';
     var bd = box.querySelector('.ep-bd');
     bd.innerHTML =
       '<div class="ep-card"><div class="ep-who">' + av + '<div style="min-width:0"><div class="ep-name">' + esc(name) + '</div><span class="ep-chip ' + pv + '"><i></i>' + pvTxt + '</span></div></div>' +
@@ -281,6 +293,9 @@
       '<button class="ep-out" data-k="out">' + ICON.out + '登出銀家帳號</button>' +
       '<p class="ep-foot">日報・地圖・課程・小鎮　共用一個帳號</p>' +
       '<p class="ep-foot" style="margin-top:4px"><a href="https://enjoycare.tw/privacy.html" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;min-height:48px;padding:0 12px;color:var(--ep-c);font-size:1.2em;font-weight:700">隱私權說明</a></p>';
+    // 頭像圖片讀不到時，改顯示名字的第一個字
+    var img = bd.querySelector('img.ep-av');
+    if (img) img.addEventListener('error', function () { var t = document.createElement('div'); t.className = 'ep-av'; t.textContent = first(); img.replaceWith(t); });
     var listEl = bd.querySelector('.ep-list');
     var KIND_IC = { course: ICON.book, map: ICON.home, news: ICON.news };
     function drawList() {
@@ -294,7 +309,10 @@
     }
     drawList();
     bd.querySelectorAll('.ep-tab').forEach(function (b) { b.addEventListener('click', function () { S.tab = b.dataset.t; drawList(); }); });
-    bindSettings(H, u, bd, d, box);
+    bindSettings(H, u, bd, d, box, function () {   // 存好暱稱，上面的名字馬上跟著換
+      bd.querySelector('.ep-name').textContent = nameOf();
+      var t = bd.querySelector('div.ep-av'); if (t) t.textContent = first();
+    });
     bd.querySelector('[data-k=out]').addEventListener('click', async function () {
       if (!confirm('確定要登出銀家帳號嗎？\n登出後四站的收藏仍保存在雲端，下次登入就回來了。')) return;
       try { await H.signOut(); } catch (e) { }
@@ -304,7 +322,7 @@
 
   function townHTML(T) {
     if (!T) return '<div class="ep-empty"><p>你還沒去過樂活小鎮。用同一個帳號登入，就能在這裡看到銀幣、等級和各館紀錄。</p><a class="ep-link" href="' + TOWN + '" target="_blank" rel="noopener">前往樂活小鎮' + ICON.chev + '</a></div>';
-    return '<div class="ep-town"><div class="ep-banner" style="background-image:url(' + TOWN + 'assets/bg/th/' + esc(T.bg) + '.webp)"><span><small>目前的小鎮背景</small>' + esc(BG_NAME[T.bg] || '樂活小鎮') + '</span></div>' +
+    return '<div class="ep-town"><div class="ep-banner" style="background-image:url(&quot;' + TOWN + 'assets/bg/th/' + esc(T.bg) + '.webp&quot;)"><span><small>目前的小鎮背景</small>' + esc(BG_NAME[T.bg] || '樂活小鎮') + '</span></div>' +
       '<div class="ep-tstat"><div><b>' + fmt(T.coins) + '</b><span>銀幣</span></div><div><b>Lv ' + T.lv + '</b><span>樂活等級</span></div><div><b>' + T.brain + '<small style="font-size:.6em"> 天</small></b><span>本週動腦</span></div></div>' +
       T.play.map(function (g) { return '<div class="ep-game"><i>' + g[0] + '</i><span>' + g[1] + '</span><b>' + fmt(g[2]) + '</b><small>' + g[3] + '</small></div>'; }).join('') +
       '<a class="ep-cta" href="' + TOWN + '" target="_blank" rel="noopener">前往樂活小鎮繼續玩' + ICON.chev + '</a></div>';
@@ -314,12 +332,12 @@
     var big = prof.fontScale === 'large';
     return '<details class="ep-sec"><summary><span class="ic">' + ICON.gear + '</span><span>個人設定<small style="display:block;font-size:.78em;font-weight:600;color:#78716C">暱稱、家鄉縣市、字的大小（四站共用）</small></span><span class="go">' + ICON.chev + '</span></summary><div class="ep-form">' +
       '<div class="ep-f"><label for="ep-nick">顯示暱稱</label><input id="ep-nick" maxlength="8" placeholder="例如：王伯伯、阿美姐" value="' + esc(prof.customNickname || '') + '"><small>最多 8 個字，不會改到 LINE 或 Google 的原本名字</small></div>' +
-      '<div class="ep-f"><label for="ep-city">家鄉縣市</label><select id="ep-city"><option value="">請選擇</option>' + CITIES.map(function (c) { return '<option value="' + c[0] + '"' + (prof.homeCity === c[0] ? ' selected' : '') + '>' + c[1] + '</option>'; }).join('') + '</select>' +
+      '<div class="ep-f"><label for="ep-city">家鄉縣市</label><select id="ep-city"><option value="">' + (prof.homeCity ? '不設定家鄉' : '請選擇') + '</option>' + CITIES.map(function (c) { return '<option value="' + c[0] + '"' + (prof.homeCity === c[0] ? ' selected' : '') + '>' + c[1] + '</option>'; }).join('') + '</select>' +
       '<small>' + (prof.homeGift ? '🏠 已領家鄉背景：' + esc(CITY_NAME[prof.homeGift] || '') + '（家鄉背景只送一次）' : '🎁 第一次選家鄉，樂活小鎮送你那個縣市的小鎮背景（永久）；長照地圖也會先打開這個縣市') + '</small></div>' +
       '<div class="ep-f"><label>字的大小</label><div class="ep-seg"><button data-fs="normal" class="' + (big ? '' : 'on') + '">標準</button><button data-fs="large" class="' + (big ? 'on' : '') + '">放大</button></div><small>四站登入後都會照這個設定</small></div>' +
       '<button class="ep-btn" data-k="save">儲存設定</button></div></details>';
   }
-  function bindSettings(H, u, bd, d, box) {
+  function bindSettings(H, u, bd, d, box, saved) {
     var fs = (d.profile && d.profile.fontScale) || 'normal';
     bd.querySelectorAll('[data-fs]').forEach(function (b) {
       b.addEventListener('click', function () {
@@ -329,12 +347,13 @@
     });
     bd.querySelector('[data-k=save]').addEventListener('click', async function () {
       var nick = bd.querySelector('#ep-nick').value.trim().slice(0, 8), city = bd.querySelector('#ep-city').value;
-      var prof = d.profile || {}, patch = { customNickname: nick, fontScale: fs, updatedAt: new Date().toISOString() };
-      if (city) patch.homeCity = city;
+      var prof = d.profile || {}, patch = { fontScale: fs, updatedAt: new Date().toISOString() };
+      if (nick !== (prof.customNickname || '')) patch.customNickname = nick;   // 沒改就不寫，避免讀取失敗時把原本的暱稱蓋成空白
+      if (city || prof.homeCity) patch.homeCity = city;   // 選「不設定家鄉」就清空
       var firstHome = city && !prof.homeGift;
       try {
         await H.set('users/' + u.uid, { profile: patch });
-        d.profile = Object.assign({}, prof, patch);
+        d.profile = Object.assign({}, prof, patch); saved();
         try { localStorage.setItem('ep_fs', fs); } catch (e) { }
         applyBig(H, fs === 'large');
         if (city && city !== prof.homeCity && H.applyHome) { try { H.applyHome(city, CITY_NAME[city]); } catch (e) { } }
@@ -353,8 +372,8 @@
   function offHTML(why) {
     return '<div class="ep-off" role="alert"><b>你的帳號目前不能同步收藏、改設定或寫評價</b><p>原因：' + esc(why) + '</p><p>新聞、機構和課程還是可以正常瀏覽，以前的收藏也都還在。</p><p>有疑問請寫信到 <a href="mailto:' + MAIL + '">' + MAIL + '</a></p></div>';
   }
-  function showOff(why) {
-    var k = 'ep_off_seen'; try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, '1'); } catch (e) { }
+  function showOff(why, uid) {
+    var k = 'ep_off_seen_' + uid; try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, '1'); } catch (e) { }
     css();
     var o = document.createElement('div'); o.className = 'ep-offwrap'; o.innerHTML = '<div class="ep-offbox">' + offHTML(why) + '<button type="button">知道了</button></div>';
     o.querySelector('button').addEventListener('click', function () { o.remove(); }); document.body.appendChild(o); o.querySelector('button').focus();
@@ -365,7 +384,7 @@
     var u = H.user && H.user(); if (!u) return null;
     var d = null;
     try { d = (H.cached && H.cached()) || await H.get('users/' + u.uid); } catch (e) { }
-    if (H.site !== 'town') siteOff(H, u).then(function (why) { if (why) showOff(why); });
+    if (H.site !== 'town') siteOff(H, u).then(function (why) { if (why) showOff(why, u.uid); });
     var p = (d && d.profile) || {};
     try {
       var last = localStorage.getItem('ep_fs');
